@@ -1,0 +1,9 @@
+name: Docker Deploy
+on: [push]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t myapp .
+      - run: echo "Deploying..."
